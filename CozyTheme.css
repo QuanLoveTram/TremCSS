@@ -1,0 +1,15 @@
+@scope ([data-trem-theme="cozy"]) {
+    button {
+        color: brown;
+        border: 2px solid currentColor;
+        background-color: rgb(255, 243, 216);
+        border-radius: 8px;
+    }
+
+    input {
+        color: brown;
+        background-color: rgb(255, 243, 216);
+    }
+
+    
+}
