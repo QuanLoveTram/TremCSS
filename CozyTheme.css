@@ -1,4 +1,7 @@
 @scope ([data-trem-theme="cozy"]) {
+    :scope {
+        color: "brown" ;
+    }
     button {
         color: brown;
         border: 2px solid currentColor;
