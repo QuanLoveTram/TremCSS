@@ -1,18 +1,35 @@
 @scope ([data-trem-theme="cozy"]) {
     :scope {
-        color: brown ;
+        color: brown;
     }
     button {
         color: brown;
         border: 2px solid currentColor;
         background-color: rgb(255, 243, 216);
-        border-radius: 8px;
+        
     }
 
     input {
         color: brown;
         background-color: rgb(255, 243, 216);
+        border: 2px solid currentColor;
     }
 
-    
+    select {
+        color: brown;
+        background-color: rgb(255, 243, 216);
+        border: 2px solid currentColor;
+    }
+
+    dialog {
+        color: brown;
+        background-color: rgb(235, 218, 185);
+        border: 2px solid currentColor;
+        
+    }
+
+    dialog > footer, dialog > header {
+        background-color: tan;
+        color: white;
+    }
 }

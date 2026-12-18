@@ -16,6 +16,15 @@
     min-height: none;
 }
 
+[hidden] {
+    display: none !important;
+}
+
+[disabled] {
+    filter: brightness(50%);
+    pointer-events: none;
+}
+
 html {
     color: light-dark(black, white);
     font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
@@ -38,7 +47,7 @@ main {
 }
 
 main {
-    padding: 0.5em;
+    padding: 1em;
     gap: 0.5em;
 }
 
@@ -55,6 +64,7 @@ span {
 button {
     padding: 0.75em 1.5em;
     cursor: pointer;
+    border-radius: 8px;
 }
 
 input[type="checkbox"] {
@@ -65,7 +75,6 @@ input[type="checkbox"] {
     align-items: center;
     justify-content: center;
     padding: 0.3em;
-    border: 2px solid currentColor;
     border-radius: 4px;
     appearance: none;
     -webkit-appearance: none;
@@ -107,7 +116,6 @@ input[type="checkbox"].switch::after {
 
 input[type="text"], input[type="number"], input[type="password"] {
     border-radius: 4px;
-    border: 2px solid currentColor;
     padding: 0.2em; 
 }
 
@@ -121,6 +129,105 @@ input[type="number"] {
   -moz-appearance: textfield;
   appearance: textfield;
 }
+
+select {
+    appearance: base-select;
+    padding: 0.75em 1.5em;
+    cursor: pointer;
+    border-radius: 8px;
+}
+
+select::picker(select) {
+    appearance: base-select;
+    background-color: inherit;
+    color: inherit;
+    border: inherit;
+    border-radius: 8px;
+     position-try-fallbacks: none;
+  position-try-order: normal;
+  inset: auto;
+  top: anchor(bottom);
+  left: anchor(left);
+}
+
+option {
+    padding: 1em 0.5em;
+}
+
+label {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1em;
+}
+
+label.vertical {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5em;
+}
+
+dialog::backdrop {
+    background-color: rgba(0, 0, 0, 0.5);
+}
+
+dialog {
+    display: flex;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    translate: -50% -50%;
+    border-radius: 16px;
+    outline: none;
+
+    flex-direction: column;
+    min-width: 600px;
+    min-height: 400px;
+    overflow: hidden;
+
+    opacity: 0;
+    scale: 0.95;
+
+    transition:
+        opacity 0.25s ease,
+        scale 0.3s cubic-bezier(0.2, 0.8, 0.2, 1),
+        display 0.3s allow-discrete;
+}
+
+
+dialog[open] {
+    opacity: 1;
+    scale: 1;
+}
+
+@starting-style {
+    dialog[open] {
+        opacity: 0;
+        scale: 0.95;
+    }
+}
+
+dialog > header {
+    text-align: center;
+    padding: 0.5em 1.5em;
+}
+
+dialog > .main {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    padding: 1em;
+}
+
+dialog > footer {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.5em 0;
+    gap: 1em;
+
+}
+
 
 
 
