@@ -1,34 +1,35 @@
 @scope ([data-trem-theme="cozy"]) {
     :scope {
+        --border-width: clamp(1px, 0.12vw, 2px);
         color: brown;
     }
+
     button {
         color: brown;
-        border: 2px solid currentColor;
+        border: var(--border-width) solid currentColor;
         background-color: rgb(255, 243, 216);
-        
     }
 
     input {
         color: brown;
         background-color: rgb(255, 243, 216);
-        border: 2px solid currentColor;
+        border: var(--border-width) solid currentColor;
     }
 
     select {
         color: brown;
         background-color: rgb(255, 243, 216);
-        border: 2px solid currentColor;
+        border: var(--border-width) solid currentColor;
     }
 
     dialog {
         color: brown;
         background-color: rgb(235, 218, 185);
-        border: 2px solid currentColor;
-        
+        border: var(--border-width) solid currentColor;
     }
 
-    dialog > footer, dialog > header {
+    dialog > footer,
+    dialog > header {
         background-color: tan;
         color: white;
     }
